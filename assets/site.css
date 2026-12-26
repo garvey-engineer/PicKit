@@ -1,0 +1,88 @@
+* { box-sizing: border-box }
+:root {
+  color-scheme: light dark;
+  --paper: #f9f9f6;
+  --ink: #1b1d1d;
+  --copy: #3b3d3b;
+  --muted: #636660;
+  --line: #d9dbd5;
+  --accent: #b43614;
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+}
+body {
+  margin: auto;
+  padding-inline: var(--gutter);
+  max-width: 75rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.62 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: anywhere;
+}
+a { color: var(--accent); text-underline-offset: .21em; text-decoration-thickness: 1px }
+a:hover { text-decoration-thickness: 2px }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px }
+header, .brand, nav, footer { display: flex; align-items: center }
+header, footer { gap: 1rem; padding-block: 1.25rem; flex-wrap: wrap; font-size: .93rem }
+header { border-bottom: 1px solid var(--line) }
+header a, aside a { color: var(--muted); text-decoration: none }
+.brand { gap: .64rem; font-size: 1.4rem; color: var(--ink); font-weight: 720; letter-spacing: -.04em; margin-right: auto }
+.brand img { border-radius: 23% }
+nav { gap: clamp(1.25rem, 3vw, 2.15rem) }
+nav a, .language { padding-block: .55rem; font-weight: 520 }
+a[aria-current], header a:hover, aside a:hover { color: var(--accent) }
+a[aria-current] { text-decoration: underline; text-underline-offset: .5rem; text-decoration-thickness: 2px }
+.language { margin-left: 1.2rem; padding-inline-start: 1.85rem; position: relative }
+.language::before { content: ""; height: 1.15em; border-left: 1px solid var(--line); position: absolute; top: 50%; left: 0; transform: translateY(-50%) }
+main { display: grid; grid-template-columns: minmax(12rem,1fr) minmax(0,2.6fr); gap: clamp(2.4rem,6vw,5.2rem); padding: clamp(3.25rem,6vw,5rem) 0 }
+aside { position: sticky; align-self: start; top: 2rem; color: var(--muted); font-size: .89rem; font-weight: 500 }
+aside p { font-size: .8rem; margin: .5rem 0 1.05rem }
+ol { margin: 0; padding: 0; list-style: none }
+aside a { display: flex; gap: 1rem; padding: .46rem 0; line-height: 1.45 }
+aside span, time { font-variant-numeric: tabular-nums; color: var(--muted) }
+aside span { font-size: .82rem; padding-top: .08rem; color: var(--accent) }
+article { max-width: 43rem }
+h1,h2 { margin: 0; line-height: 1.18; font-weight: 680; text-wrap: balance }
+h1 { font-size: clamp(2.55rem,5vw,4rem); letter-spacing: -.051em }
+h2 { font-size: clamp(1.3rem,2vw,1.55rem); letter-spacing: -.028em }
+time { display: block; font-size: .91rem; margin-top: .85rem }
+p { margin: .84rem 0 0 }
+.lead { font-size: clamp(1.18rem,2vw,1.42rem); letter-spacing: -.018em; margin: 1.75rem 0 2.3rem; line-height: 1.52; text-wrap: pretty }
+section { border-top: 1px solid var(--line); padding: 2.2rem 0; scroll-margin-top: 1.5rem }
+section:last-child { padding-bottom: 0 }
+section p { font-size: 1.055rem; color: var(--copy); line-height: 1.74 }
+strong { color: var(--ink); font-weight: 640 }
+:lang(zh-Hans):is(h1,h2,.lead) { letter-spacing: 0 }
+:lang(zh-Hans):is(.lead,p) { line-height: 1.85 }
+.mail { font-weight: 540; font-size: 1.14em }
+footer { justify-content: space-between; border-top: 1px solid var(--line); color: var(--muted); padding-bottom: 2.7rem }
+footer a { color: inherit }
+footer a:hover { color: var(--accent) }
+@media (max-width: 50rem) {
+  main { display: block; padding-block: 2.45rem }
+  article { margin: auto }
+  aside { display: none }
+  section { padding: 1.8rem 0 }
+  .lead { margin: 1.35rem 0 1.7rem }
+  section p { font-size: 1rem }
+}
+@media (max-width: 36rem) {
+  header { gap: .45rem; padding-block: 1rem .7rem }
+  nav { width: 100%; order: 1; justify-content: space-between; gap: .65rem; flex-wrap: wrap }
+  .language { padding-left: 0; margin-left: 0 }
+  .language::before { display: none }
+  footer { flex-direction: column; gap: .75rem; align-items: start }
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #141513; --ink: #f8f7f2; --copy: #dcddd8; --muted: #b6b8b1; --line: #373834; --accent: #ff9378 }
+}
+@media print {
+  :root { --paper: white; --ink: black; --copy: black; --muted: #333; --accent: black }
+  body { padding: 0; font-size: 11pt }
+  main { display: block; padding: 1rem 0 }
+  nav, aside, .language, footer a:last-child { display: none }
+  article { max-width: none }
+  section { padding: 1rem 0 }
+  h2 { break-after: avoid }
+  section p { font-size: 11pt; orphans: 3; widows: 3 }
+}
